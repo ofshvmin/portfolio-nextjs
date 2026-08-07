@@ -25,10 +25,11 @@ export const sendEmail = async (formData: FormData) => {
     }
   }
 
-  let data
   try {
-    data = await resend.emails.send({
-      from: "onboarding@resend.dev",
+    // resend@5 resolves with { data, error } instead of throwing on API
+    // errors, so the error has to be checked explicitly.
+    const { data, error } = await resend.emails.send({
+      from: "DankoDev <noreply@dankodev.com>",
       to: "info@dankodev.com",
       subject: "DankoDev Website Inquiry",
       replyTo: senderEmail as string,
@@ -37,13 +38,22 @@ export const sendEmail = async (formData: FormData) => {
         senderEmail: senderEmail as string,
       }),
     })
+
+    if (error) {
+      console.error("Resend rejected the contact form email:", error)
+      return {
+        error: getErrorMessage(error),
+      }
+    }
+
+    return {
+      data,
+    }
   } catch (error: unknown) {
+    // Network/transport failures still throw.
+    console.error("Failed to send contact form email:", error)
     return {
       error: getErrorMessage(error),
     }
-  }
-
-  return {
-    data,
   }
 }
