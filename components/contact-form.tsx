@@ -1,5 +1,6 @@
 "use client"
 
+import { useRef } from "react"
 import { motion, useReducedMotion } from "framer-motion"
 import { sendEmail } from "@/actions/sendEmail"
 import SubmitBtn from "./submit-btn"
@@ -7,6 +8,7 @@ import toast from "react-hot-toast"
 
 export default function ContactForm() {
   const shouldReduceMotion = useReducedMotion()
+  const formRef = useRef<HTMLFormElement>(null)
 
   return (
     <motion.div
@@ -17,15 +19,18 @@ export default function ContactForm() {
       viewport={{ once: true }}
     >
       <form
+        ref={formRef}
         action={async (formData) => {
           const { error } = await sendEmail(formData)
 
           if (error) {
+            // Leave the fields populated so the message isn't lost on retry.
             toast.error(error)
             return
           }
 
           toast.success("Message sent successfully!")
+          formRef.current?.reset()
         }}
         className="flex flex-col"
       >
