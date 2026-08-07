@@ -1,5 +1,7 @@
 import chemungSpeedrome from "@/public/chemungspeedrome.png"
 import newsLingo from "@/public/newslingo.png"
+import veryImportantPickles from "@/public/veryimportantpickles.png"
+import grimoire from "@/public/grimoire.png"
 import type { NavLink, Service, Project } from "./types"
 
 export const navLinks: NavLink[] = [
@@ -73,21 +75,11 @@ export const projectsData: Project[] = [
     featured: true,
   },
   {
-    title: "NewsLingo",
-    description:
-      "Interactive language learning platform serving foreign language news articles with on-demand word translation. Built in collaboration with two other developers.",
-    tags: ["React", "Node.js", "MongoDB"],
-    imageUrl: newsLingo,
-    githubUrl: "https://github.com/ofshvmin/newsLingo-front-end",
-    liveUrl: "https://news-lingo.netlify.app/",
-    featured: true,
-  },
-  {
     title: "Very Important Pickles",
     description:
       "Marketing website for a multidisciplinary advisory and execution practice based in Miami. Statically prerendered editorial site with a serverless contact form, organized content architecture across five practice areas, and a warm, editorial design system.",
     tags: ["Astro 5", "TypeScript", "Tailwind CSS", "Resend", "Vercel"],
-    imageUrl: null,
+    imageUrl: veryImportantPickles,
     liveUrl: "https://veryimportantpickles.com",
     featured: false,
   },
@@ -105,10 +97,20 @@ export const projectsData: Project[] = [
       "Fly.io",
       "Vercel",
     ],
-    imageUrl: null,
+    imageUrl: grimoire,
     githubUrl: "https://github.com/ofshvmin/mtg-deckbuilder",
     liveUrl: "https://mtg-deckbuilder-bice.vercel.app",
     featured: false,
+  },
+  {
+    title: "NewsLingo",
+    description:
+      "Interactive language learning platform serving foreign language news articles with on-demand word translation. Built in collaboration with two other developers.",
+    tags: ["React", "Node.js", "MongoDB"],
+    imageUrl: newsLingo,
+    githubUrl: "https://github.com/ofshvmin/newsLingo-front-end",
+    liveUrl: "https://news-lingo.netlify.app/",
+    featured: true,
   },
 ]
 
