@@ -5,7 +5,7 @@ import CtaBanner from "@/components/cta-banner"
 
 export default function Home() {
   return (
-    <main className="flex flex-col items-center px-4">
+    <main className="mx-auto w-full max-w-[64rem] px-6">
       <Hero />
       <ServicesOverview />
       <FeaturedWork />

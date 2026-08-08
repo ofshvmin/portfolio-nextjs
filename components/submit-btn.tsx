@@ -1,22 +1,33 @@
-import React from 'react'
-import { useFormStatus } from 'react-dom'
-import { FaPaperPlane } from 'react-icons/fa'
-
+import React from "react"
+import { useFormStatus } from "react-dom"
+import { PiCircleNotch, PiPaperPlaneTilt } from "react-icons/pi"
 
 export default function SubmitBtn() {
   const { pending } = useFormStatus()
-  
+
   return (
-    <button 
+    <button
       type="submit"
-      className='group flex items-center justify-center gap-2 h-[3rem] w-[8rem] bg-brand-accent text-white rounded-full outline-none transition-all focus:scale-110 hover:scale-110 hover:bg-brand-accent-hover active:scale-105 disabled:scale-100 disabled:opacity-65'
       disabled={pending}
-    >{ 
-      pending ? <div className='h-5 w-5 animate-spin rounded-full border-b-2 border-white'></div> : (
-      <>
-        Submit{" "}
-        <FaPaperPlane className="text-xs opacity-70 transition-all group-hover:translate-x-1 group-hover:-translate-y-1" />{" "}
-      </>
+      /*
+        Fixed width so the label swap on submit doesn't resize the button and
+        shift the row beneath it.
+      */
+      className="group inline-flex h-12 w-[10.5rem] items-center justify-center gap-2 rounded-full bg-brand-accent-solid font-medium text-brand-on-accent shadow-panel transition-all duration-200 hover:bg-brand-accent-hover hover:shadow-panel-lift active:translate-y-px active:shadow-panel disabled:cursor-not-allowed disabled:opacity-70 disabled:shadow-panel"
+    >
+      {pending ? (
+        <>
+          <PiCircleNotch aria-hidden className="animate-spin text-base" />
+          Sending
+        </>
+      ) : (
+        <>
+          Send message
+          <PiPaperPlaneTilt
+            aria-hidden
+            className="text-sm transition-transform duration-200 ease-spring group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+          />
+        </>
       )}
     </button>
   )

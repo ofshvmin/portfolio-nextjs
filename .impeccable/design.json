@@ -1,0 +1,386 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-08-07T00:00:00.000Z",
+  "title": "Design System: DankoDev",
+  "extensions": {
+    "colorMeta": {
+      "ground": {
+        "role": "neutral",
+        "displayName": "Ground",
+        "canonical": "#0A0E17",
+        "light": "#FAFBFD",
+        "dark": "#0A0E17",
+        "cssVar": "--color-background",
+        "tailwind": "brand-background",
+        "note": "The page floor. Navy-leaning near-black, not a true neutral. Nothing else uses it.",
+        "tonalRamp": ["#020617", "#0F172A", "#1E293B", "#334155", "#475569", "#94A3B8", "#E2E8F0", "#F8FAFC"]
+      },
+      "bench": {
+        "role": "neutral",
+        "displayName": "Bench",
+        "canonical": "#111827",
+        "light": "#FFFFFF",
+        "dark": "#111827",
+        "cssVar": "--color-surface",
+        "tailwind": "brand-surface",
+        "note": "Default work surface: cards, inputs, nav bar, tech chips. One step above Ground.",
+        "tonalRamp": ["#020617", "#0F172A", "#1E293B", "#334155", "#475569", "#94A3B8", "#E2E8F0", "#F8FAFC"]
+      },
+      "bench-raised": {
+        "role": "neutral",
+        "displayName": "Bench Raised",
+        "canonical": "#1A2235",
+        "light": "#F1F5F9",
+        "dark": "#1A2235",
+        "cssVar": "--color-surface-elevated",
+        "tailwind": "brand-surface-elevated",
+        "note": "Hover and elevated state of a work surface. The second and final tonal step.",
+        "tonalRamp": ["#020617", "#0F172A", "#1E293B", "#334155", "#475569", "#94A3B8", "#E2E8F0", "#F8FAFC"]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "#1E293B",
+        "light": "#E2E8F0",
+        "dark": "#1E293B",
+        "cssVar": "--color-border",
+        "tailwind": "brand-border",
+        "note": "The 1px boundary on every panel, input, and divider. Always present.",
+        "tonalRamp": ["#020617", "#0F172A", "#1E293B", "#334155", "#475569", "#94A3B8", "#E2E8F0", "#F8FAFC"]
+      },
+      "rule-live": {
+        "role": "neutral",
+        "displayName": "Rule Live",
+        "canonical": "#334155",
+        "light": "#CBD5E1",
+        "dark": "#334155",
+        "cssVar": "--color-border-hover",
+        "tailwind": "brand-border-hover",
+        "note": "The boundary under hover or focus. The border brightening is the interaction feedback.",
+        "tonalRamp": ["#020617", "#0F172A", "#1E293B", "#334155", "#475569", "#94A3B8", "#E2E8F0", "#F8FAFC"]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#F1F5F9",
+        "light": "#0F172A",
+        "dark": "#F1F5F9",
+        "cssVar": "--color-text-primary",
+        "tailwind": "brand-text-primary",
+        "note": "Headings and primary text. Near-white in dark, near-black in light. Never pure either.",
+        "tonalRamp": ["#020617", "#0F172A", "#1E293B", "#334155", "#475569", "#94A3B8", "#E2E8F0", "#F8FAFC"]
+      },
+      "ink-secondary": {
+        "role": "neutral",
+        "displayName": "Ink Secondary",
+        "canonical": "#94A3B8",
+        "light": "#475569",
+        "dark": "#94A3B8",
+        "cssVar": "--color-text-secondary",
+        "tailwind": "brand-text-secondary",
+        "note": "Body copy and descriptions. Carries the bulk of the reading.",
+        "tonalRamp": ["#020617", "#0F172A", "#1E293B", "#334155", "#475569", "#94A3B8", "#E2E8F0", "#F8FAFC"]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Ink Muted",
+        "canonical": "#64748B",
+        "light": "#94A3B8",
+        "dark": "#64748B",
+        "cssVar": "--color-text-muted",
+        "tailwind": "brand-text-muted",
+        "note": "Inactive nav, placeholders, icon rests, copyright. The quietest legible tier.",
+        "tonalRamp": ["#020617", "#0F172A", "#1E293B", "#334155", "#475569", "#94A3B8", "#E2E8F0", "#F8FAFC"]
+      },
+      "makers-blue": {
+        "role": "primary",
+        "displayName": "Maker's Blue",
+        "canonical": "#3B82F6",
+        "light": "#2563EB",
+        "dark": "#3B82F6",
+        "cssVar": "--color-accent",
+        "tailwind": "brand-accent",
+        "note": "The one hand-applied mark. Primary buttons, the 'Dev' wordmark half, service icons, tag text, link hovers, input focus borders. Nowhere else.",
+        "tonalRamp": ["#172554", "#1E3A8A", "#1E40AF", "#1D4ED8", "#2563EB", "#3B82F6", "#93C5FD", "#DBEAFE"]
+      },
+      "makers-blue-deep": {
+        "role": "primary",
+        "displayName": "Maker's Blue Deep",
+        "canonical": "#2563EB",
+        "light": "#1D4ED8",
+        "dark": "#2563EB",
+        "cssVar": "--color-accent-hover",
+        "tailwind": "brand-accent-hover",
+        "note": "Pressed and hovered primary. Also the light theme's resting accent, darkened to hold contrast against white.",
+        "tonalRamp": ["#172554", "#1E3A8A", "#1E40AF", "#1D4ED8", "#2563EB", "#3B82F6", "#93C5FD", "#DBEAFE"]
+      },
+      "makers-blue-wash": {
+        "role": "primary",
+        "displayName": "Maker's Blue Wash",
+        "canonical": "#1E3A5F",
+        "light": "#DBEAFE",
+        "dark": "#1E3A5F",
+        "cssVar": "--color-accent-subtle",
+        "tailwind": "brand-accent-subtle",
+        "note": "Desaturated accent ground for tag pills and the active nav indicator. Accent-related without spending the full accent.",
+        "tonalRamp": ["#172554", "#1E3A8A", "#1E40AF", "#1D4ED8", "#2563EB", "#3B82F6", "#93C5FD", "#DBEAFE"]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The hero statement, one per page at most. Negative tracking is mandatory at this size."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings. Deliberately medium weight, not bold, so sections announce without competing with Display. Centered, 2rem of space beneath."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card headings. 1.5rem semibold on project cards, 1.25rem on service cards. Always Ink."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Paragraphs and descriptions in Ink Secondary. Constrained to 36rem under the hero, 48rem in long-form sections."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Project technology tags only. Uppercase and tracked so it reads as classification, not prose. Sits at 11px — below that the tracking stops helping and the tag stops being readable at arm's length."
+      }
+    },
+    "shadows": [
+      {
+        "name": "panel-rest",
+        "value": "0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)",
+        "purpose": "Project cards at rest. Ambient, suggesting a panel sitting slightly off the ground."
+      },
+      {
+        "name": "panel-lift",
+        "value": "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)",
+        "purpose": "Project cards on hover, paired with a Rule Live border change."
+      },
+      {
+        "name": "chrome-float",
+        "value": "0 10px 15px -3px rgb(0 0 0 / 0.03)",
+        "purpose": "The fixed navigation bar. Near-invisible by design; backdrop-blur and the border do the separating."
+      },
+      {
+        "name": "deep-lift",
+        "value": "0 25px 50px -12px rgb(0 0 0 / 0.25)",
+        "purpose": "Genuinely detached objects only: overhanging project screenshots and the floating theme switch. The system's one strong shadow."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-standard",
+        "value": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Default easing for every state transition, at 150ms."
+      },
+      {
+        "name": "entrance-hero",
+        "value": "duration: 0.5s; delays 0s / 0.15s / 0.3s; y: 30 → 0",
+        "purpose": "Hero heading, subhead, and action row arriving in sequence on mount."
+      },
+      {
+        "name": "entrance-card",
+        "value": "duration: 0.4s; stagger: index * 0.1s; y: 30 → 0",
+        "purpose": "Service and approach cards assembling on scroll into view, once only."
+      },
+      {
+        "name": "entrance-chip",
+        "value": "stagger: index * 0.05s; y: 100 → 0",
+        "purpose": "Tech stack chips cascading into the wrapped field."
+      },
+      {
+        "name": "nav-indicator",
+        "value": "spring; stiffness: 380; damping: 30",
+        "purpose": "The active-route pill sliding between nav items via shared layoutId. The system's signature motion moment."
+      },
+      {
+        "name": "scroll-assemble",
+        "value": "scale 0.8 → 1, opacity 0.6 → 1, linked to viewport progress",
+        "purpose": "Project cards assembling themselves as they rise into view."
+      },
+      {
+        "name": "reduced-motion-collapse",
+        "value": "all offsets → identity, all delays → 0",
+        "purpose": "Standing commitment: every animated component collapses rather than shortens under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" },
+      { "name": "2xl", "value": "1536px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The main call to action. Maker's Blue ground, fully round, scales on hover and focus alike.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">View Our Work</a>",
+      "css": ".ds-btn-primary { display: inline-block; background: var(--color-accent, #3B82F6); color: #fff; padding: 0.75rem 2rem; border-radius: 9999px; font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-size: 1rem; font-weight: 500; text-decoration: none; border: none; cursor: pointer; transition: background-color 150ms cubic-bezier(0.4,0,0.2,1), transform 150ms cubic-bezier(0.4,0,0.2,1); } .ds-btn-primary:hover { background: var(--color-accent-hover, #2563EB); transform: scale(1.05); } .ds-btn-primary:focus-visible { outline: none; transform: scale(1.05); } .ds-btn-primary:active { transform: scale(1); }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "The alternate action beside a primary. Bench ground with a 1px Rule; hover brightens the border and lifts the surface.",
+      "html": "<a class=\"ds-btn-secondary\" href=\"#\">Get in Touch</a>",
+      "css": ".ds-btn-secondary { display: inline-block; background: var(--color-surface, #111827); color: var(--color-text-primary, #F1F5F9); padding: 0.75rem 2rem; border-radius: 9999px; border: 1px solid var(--color-border, #1E293B); font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-size: 1rem; font-weight: 500; text-decoration: none; cursor: pointer; transition: background-color 150ms cubic-bezier(0.4,0,0.2,1), border-color 150ms cubic-bezier(0.4,0,0.2,1), transform 150ms cubic-bezier(0.4,0,0.2,1); } .ds-btn-secondary:hover { border-color: var(--color-border-hover, #334155); background: var(--color-surface-elevated, #1A2235); transform: scale(1.05); } .ds-btn-secondary:focus-visible { outline: none; transform: scale(1.05); } .ds-btn-secondary:active { transform: scale(1); }"
+    },
+    {
+      "name": "Submit Button",
+      "kind": "button",
+      "refersTo": "button-submit",
+      "description": "Fixed-size contact form pill. The paper-plane icon translates up and right on hover; scales harder than page buttons.",
+      "html": "<button class=\"ds-btn-submit\" type=\"submit\">Submit<svg class=\"ds-btn-submit-icon\" viewBox=\"0 0 24 24\" width=\"12\" height=\"12\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M2 21l21-9L2 3v7l15 2-15 2v7z\"/></svg></button>",
+      "css": ".ds-btn-submit { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; height: 3rem; width: 8rem; background: var(--color-accent, #3B82F6); color: #fff; border: none; border-radius: 9999px; outline: none; font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-size: 1rem; font-weight: 400; cursor: pointer; transition: background-color 150ms cubic-bezier(0.4,0,0.2,1), transform 150ms cubic-bezier(0.4,0,0.2,1); } .ds-btn-submit:hover { background: var(--color-accent-hover, #2563EB); transform: scale(1.1); } .ds-btn-submit:focus-visible { transform: scale(1.1); } .ds-btn-submit:active { transform: scale(1.05); } .ds-btn-submit:disabled { transform: scale(1); opacity: 0.65; cursor: default; } .ds-btn-submit-icon { opacity: 0.7; transition: transform 150ms cubic-bezier(0.4,0,0.2,1); } .ds-btn-submit:hover .ds-btn-submit-icon { transform: translate(0.25rem, -0.25rem); }"
+    },
+    {
+      "name": "Input Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Email and message fields. The border becoming Maker's Blue is the entire focus indicator.",
+      "html": "<input class=\"ds-input\" type=\"email\" placeholder=\"Your email\" />",
+      "css": ".ds-input { display: block; width: 100%; height: 3.5rem; padding: 0 1rem; background: var(--color-surface, #111827); color: var(--color-text-primary, #F1F5F9); border: 1px solid var(--color-border, #1E293B); border-radius: 0.5rem; outline: none; font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-size: 1rem; transition: border-color 150ms cubic-bezier(0.4,0,0.2,1); } .ds-input::placeholder { color: var(--color-text-muted, #64748B); } .ds-input:focus { border-color: var(--color-accent, #3B82F6); } .ds-input:hover { border-color: var(--color-border-hover, #334155); }"
+    },
+    {
+      "name": "Navigation Bar",
+      "kind": "nav",
+      "refersTo": "nav-bar",
+      "description": "Floating 42rem pill from sm up. Translucent Bench at 80% with backdrop blur; the active route wears a Maker's Blue Wash pill.",
+      "html": "<nav class=\"ds-nav\"><span class=\"ds-nav-logo\">Danko<span class=\"ds-nav-logo-accent\">Dev</span></span><ul class=\"ds-nav-list\"><li><a class=\"ds-nav-link ds-nav-link-active\" href=\"#\">Home</a></li><li><a class=\"ds-nav-link\" href=\"#\">Services</a></li><li><a class=\"ds-nav-link\" href=\"#\">Work</a></li><li><a class=\"ds-nav-link\" href=\"#\">About</a></li></ul></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; height: 3.25rem; padding: 0 1rem; border-radius: 9999px; border: 1px solid var(--color-border, #1E293B); background: color-mix(in srgb, var(--color-surface, #111827) 80%, transparent); backdrop-filter: blur(0.5rem); box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.03); font-family: Inter, ui-sans-serif, system-ui, sans-serif; } .ds-nav-logo { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.025em; color: var(--color-text-primary, #F1F5F9); } .ds-nav-logo-accent { color: var(--color-accent, #3B82F6); } .ds-nav-list { display: flex; align-items: center; gap: 0.75rem; list-style: none; margin: 0; padding: 0; } .ds-nav-link { position: relative; display: flex; align-items: center; padding: 0.5rem 0.75rem; font-size: 0.9rem; font-weight: 500; color: var(--color-text-muted, #64748B); text-decoration: none; border-radius: 9999px; transition: color 150ms cubic-bezier(0.4,0,0.2,1); } .ds-nav-link:hover { color: var(--color-text-primary, #F1F5F9); } .ds-nav-link-active { color: var(--color-text-primary, #F1F5F9); background: var(--color-accent-subtle, #1E3A5F); }"
+    },
+    {
+      "name": "Project Tag",
+      "kind": "chip",
+      "refersTo": "chip-tag",
+      "description": "Non-interactive technology classification on project cards. Deliberately not accent — it is classification, not action.",
+      "html": "<ul class=\"ds-tag-row\"><li class=\"ds-tag\">Astro</li><li class=\"ds-tag\">TypeScript</li><li class=\"ds-tag\">Tailwind</li></ul>",
+      "css": ".ds-tag-row { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 0; padding: 0; } .ds-tag { background: var(--color-surface-elevated, #1A2235); color: var(--color-text-secondary, #94A3B8); padding: 0.25rem 0.625rem; border-radius: 9999px; font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-size: 0.6875rem; line-height: 1; text-transform: uppercase; letter-spacing: 0.05em; }"
+    },
+    {
+      "name": "Tech Chip",
+      "kind": "chip",
+      "refersTo": "chip-tech",
+      "description": "Larger, quieter chip forming the dense wrapped tech-stack field. Bench ground rather than accent wash.",
+      "html": "<ul class=\"ds-tech-row\"><li class=\"ds-tech\">TypeScript</li><li class=\"ds-tech\">Next.js</li><li class=\"ds-tech\">PostgreSQL</li></ul>",
+      "css": ".ds-tech-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; list-style: none; margin: 0; padding: 0; } .ds-tech { background: var(--color-surface, #111827); color: var(--color-text-primary, #F1F5F9); border: 1px solid var(--color-border, #1E293B); border-radius: 0.75rem; padding: 0.75rem 1.25rem; font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-size: 1.125rem; }"
+    },
+    {
+      "name": "Service Card",
+      "kind": "card",
+      "refersTo": "card-panel",
+      "description": "Bench panel with an accent icon, title, description, and a checked feature list. Hover brightens the border and raises the surface.",
+      "html": "<article class=\"ds-card\"><div class=\"ds-card-head\"><span class=\"ds-card-icon\"><svg viewBox=\"0 0 24 24\" width=\"28\" height=\"28\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M16 18l6-6-6-6M8 6l-6 6 6 6\"/></svg></span><h3 class=\"ds-card-title\">Custom Web Applications</h3></div><p class=\"ds-card-body\">Full-stack web applications tailored to your business processes, built with modern frameworks and cloud infrastructure.</p><ul class=\"ds-card-list\"><li class=\"ds-card-item\"><span class=\"ds-card-check\">&#x2713;</span>React &amp; Next.js frontends</li><li class=\"ds-card-item\"><span class=\"ds-card-check\">&#x2713;</span>Database design &amp; integration</li></ul></article>",
+      "css": ".ds-card { background: var(--color-surface, #111827); border: 1px solid var(--color-border, #1E293B); border-radius: 0.5rem; padding: 2rem; font-family: Inter, ui-sans-serif, system-ui, sans-serif; transition: background-color 150ms cubic-bezier(0.4,0,0.2,1), border-color 150ms cubic-bezier(0.4,0,0.2,1); } .ds-card:hover { border-color: var(--color-border-hover, #334155); background: var(--color-surface-elevated, #1A2235); } .ds-card-head { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; } .ds-card-icon { display: inline-flex; color: var(--color-accent, #3B82F6); } .ds-card-title { margin: 0; font-size: 1.25rem; font-weight: 600; color: var(--color-text-primary, #F1F5F9); } .ds-card-body { margin: 0 0 1.5rem; font-size: 1rem; line-height: 1.625; color: var(--color-text-secondary, #94A3B8); } .ds-card-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; } .ds-card-item { display: flex; align-items: flex-start; gap: 0.5rem; font-size: 0.875rem; color: var(--color-text-secondary, #94A3B8); } .ds-card-check { color: var(--color-accent, #3B82F6); margin-top: 0.125rem; }"
+    },
+    {
+      "name": "CTA Banner",
+      "kind": "custom",
+      "refersTo": "banner-cta",
+      "description": "The one place Maker's Blue becomes a ground rather than a mark. White type, 1rem radius, inverted button.",
+      "html": "<section class=\"ds-cta\"><h2 class=\"ds-cta-title\">Ready to build something great?</h2><p class=\"ds-cta-body\">Tell me about your project and I'll get back to you with a plan.</p><a class=\"ds-cta-action\" href=\"#\">Get in Touch</a></section>",
+      "css": ".ds-cta { background: var(--color-accent, #3B82F6); border-radius: 1rem; padding: 3rem 2rem; text-align: center; font-family: Inter, ui-sans-serif, system-ui, sans-serif; } .ds-cta-title { margin: 0 0 1rem; font-size: 1.875rem; font-weight: 700; color: #fff; } .ds-cta-body { margin: 0 auto 2rem; max-width: 32rem; color: rgb(255 255 255 / 0.8); } .ds-cta-action { display: inline-block; background: #fff; color: var(--color-accent, #3B82F6); font-weight: 500; padding: 0.75rem 2rem; border-radius: 9999px; text-decoration: none; transition: background-color 150ms cubic-bezier(0.4,0,0.2,1), transform 150ms cubic-bezier(0.4,0,0.2,1); } .ds-cta-action:hover { background: rgb(255 255 255 / 0.9); transform: scale(1.05); } .ds-cta-action:focus-visible { outline: none; transform: scale(1.05); } .ds-cta-action:active { transform: scale(1); }"
+    },
+    {
+      "name": "Project Card",
+      "kind": "custom",
+      "refersTo": "card-panel",
+      "description": "The system's signature component. The artifact leads as a full-width fixed-ratio band; provenance, summary, tags, and actions sit beneath. No fixed height.",
+      "html": "<article class=\"ds-project\"><a class=\"ds-project-band\" href=\"#\" tabindex=\"-1\" aria-hidden=\"true\"><span class=\"ds-project-band-fill\">artifact</span></a><div class=\"ds-project-body\"><h3 class=\"ds-project-title\">Chemung Speedrome</h3><p class=\"ds-project-meta\">Client engagement · Sole developer · 2025</p><p class=\"ds-project-summary\">The official site for a Finger Lakes short-track racetrack — schedules, results, and standings the track updates itself.</p><ul class=\"ds-tag-row\"><li class=\"ds-tag\">Astro</li><li class=\"ds-tag\">Vercel</li></ul><div class=\"ds-project-actions\"><a class=\"ds-project-action\" href=\"#\">Visit site</a><a class=\"ds-project-action\" href=\"#\">View code</a><button class=\"ds-project-toggle\" type=\"button\">Details</button></div></div></article>",
+      "css": ".ds-project { display: block; border: 1px solid var(--color-border, #1E293B); border-radius: 0.5rem; background: var(--color-surface, #111827); box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1); font-family: Inter, ui-sans-serif, system-ui, sans-serif; transition: border-color 150ms cubic-bezier(0.4,0,0.2,1); overflow: visible; } .ds-project:hover { border-color: var(--color-border-hover, #334155); } .ds-project-band { display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 10; width: 100%; border-radius: 0.5rem 0.5rem 0 0; background: var(--color-surface-elevated, #1A2235); overflow: hidden; text-decoration: none; } .ds-project-band-fill { color: var(--color-text-muted, #64748B); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; } .ds-project-body { padding: 2rem; } .ds-project-title { margin: 0; font-size: 1.5rem; font-weight: 600; color: var(--color-text-primary, #F1F5F9); } .ds-project-meta { margin: 0.375rem 0 0; font-size: 0.875rem; color: var(--color-text-secondary, #94A3B8); } .ds-project-summary { margin: 1rem 0 0; max-width: 62ch; line-height: 1.625; color: var(--color-text-secondary, #94A3B8); } .ds-project-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.5rem; margin-top: 1.25rem; padding-top: 0.5rem; border-top: 1px solid var(--color-border, #1E293B); } .ds-project-action { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; font-size: 0.875rem; font-weight: 500; color: var(--color-accent, #3B82F6); text-decoration: none; transition: color 150ms cubic-bezier(0.4,0,0.2,1); } .ds-project-action:hover { color: var(--color-accent-hover, #2563EB); } .ds-project-toggle { margin-left: auto; display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; background: none; border: none; cursor: pointer; font-family: inherit; font-size: 0.875rem; font-weight: 500; color: var(--color-text-secondary, #94A3B8); } .ds-project-toggle:hover { color: var(--color-text-primary, #F1F5F9); }"
+    },
+    {
+      "name": "Theme Switch",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Fixed bottom-right control. Translucent Bench, backdrop blur, deep-lift shadow, scales 1.15 on hover.",
+      "html": "<button class=\"ds-theme-switch\" aria-label=\"Toggle theme\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4\"/></svg></button>",
+      "css": ".ds-theme-switch { display: inline-flex; align-items: center; justify-content: center; width: 3rem; height: 3rem; border-radius: 9999px; border: 1px solid var(--color-border, #1E293B); background: color-mix(in srgb, var(--color-surface, #111827) 80%, transparent); backdrop-filter: blur(0.5rem); box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25); color: var(--color-text-primary, #F1F5F9); cursor: pointer; transition: transform 150ms cubic-bezier(0.4,0,0.2,1); } .ds-theme-switch:hover { transform: scale(1.15); } .ds-theme-switch:focus-visible { outline: none; transform: scale(1.15); } .ds-theme-switch:active { transform: scale(1.05); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Quiet Workshop",
+    "overview": "This is a bench, not a showroom. The ground is a near-black navy that stays out of the way; work surfaces sit one tonal step above it; and exactly one blue — applied by hand, sparingly — marks everything the visitor can act on. The system's argument is that restraint reads as confidence. A solo practice does not need to shout across five accent colors to seem substantial; it needs every value on screen to look chosen rather than defaulted.\n\nThe governing adjective is precise. That word does more work here than \"minimal\" or \"clean,\" which describe absence. Precision describes intent: a 1px rule that lands exactly where a boundary belongs, a hover state that moves a measurable amount, a tonal step that is genuinely one step and not a guess. Where the system is quiet, it is quiet on purpose; where it acts, it acts decisively. Components are tactile and confident — they respond to contact with real, felt movement rather than a polite color fade.\n\nDark is the shipped default, not a preference toggle discovered later. The light theme is a complete, first-class counterpart with its own tonal logic, never a mechanical inversion. Behind everything sit two large, heavily blurred color fields that give the page atmospheric depth without introducing a second accent into the interface itself.",
+    "keyCharacteristics": [
+      "Dark-first, with a fully designed light counterpart — neither is an afterthought",
+      "One accent color, permanently; Maker's Blue is the only hue in the interface",
+      "Depth by tonal layering first, soft ambient shadow second",
+      "A single typeface (Inter) carrying the entire hierarchy through weight and scale",
+      "Motion that reports state and arrival, and always yields to prefers-reduced-motion",
+      "Generous vertical rhythm: 5rem between sections on mobile, 7rem from sm up"
+    ],
+    "rules": [
+      {
+        "name": "The One Blue Rule",
+        "body": "Maker's Blue is the only hue in the interface, in both themes, permanently. There is no success-green, no warning-amber, no secondary accent. A state that needs distinguishing is distinguished by tone, weight, border, or position — not by introducing a color. Adding a second hue is a system revision, not a component decision.",
+        "section": "colors"
+      },
+      {
+        "name": "The Signal Test",
+        "body": "Before applying the accent, answer: can the visitor act on this, or is it live? If neither, it is not blue. Accent used as decoration is the one failure this palette cannot absorb.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two-Step Rule",
+        "body": "Surfaces move Ground → Bench → Bench Raised and stop. A third tonal step means the layout is nested too deeply; restructure instead of inventing a value.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Face Rule",
+        "body": "Inter carries everything. Hierarchy comes from weight (400 / 500 / 600 / 700), size, and tracking. A second family is not a styling choice available at the component level.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tracking-Follows-Scale Rule",
+        "body": "Tighten as type grows, open as it shrinks. Display takes -0.025em; Label takes +0.05em; body sits at normal. Optical size, not a decorative flourish.",
+        "section": "typography"
+      },
+      {
+        "name": "The Measure-Per-Section Rule",
+        "body": "Each section sets its own max-width from its content type. Do not normalize the page to one container width; the varying measure is deliberate.",
+        "section": "layout"
+      },
+      {
+        "name": "The Border-Is-The-Boundary Rule",
+        "body": "Every panel carries a 1px Rule. Shadow may be removed from a surface without breaking the system; the border may not.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Atmosphere-Stays-Behind Rule",
+        "body": "The blurred background fields never inform a component color and are never sharpened, animated, or brought above -z-10.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Pill-For-Action Rule",
+        "body": "Fully round means actionable or stateful. Rounded rectangle means surface. A fully round element that does nothing is a miscommunication.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do read every color through the brand-* Tailwind utilities, which resolve to the --color-* custom properties in app/globals.css. That file is the only place a color value is authored.",
+      "Do design and verify both themes together. Dark is default, but the light theme is a designed counterpart with its own accent value (#2563EB rather than #3B82F6), not an inversion.",
+      "Do gate every animation behind useReducedMotion() and collapse offsets to identity — not merely shorten them. Every animated component in the codebase already does this; it is a standing commitment.",
+      "Do give hover and focus the same visual treatment, as the buttons do (hover:scale-105 focus:scale-105). Keyboard users get the same affordance.",
+      "Do keep the section rhythm at 5rem / 7rem. It is the most repeated measurement in the system and the main source of its calm.",
+      "Do draw a 1px Rule on every panel, and brighten it to Rule Live on hover.",
+      "Do pull tracking tighter as type scales up (-0.025em at Display).",
+      "Do pick a section max-width from the content type rather than defaulting to a global container."
+    ],
+    "donts": [
+      "Don't use emoji as interface iconography. Icons come from the react-icons sets already in use — Fa, Bs, and Hi. Emoji renders inconsistently across platforms and reads as improvised, which undercuts the precision the system is built on.",
+      "Don't introduce a second accent hue. One blue, both themes, permanently — see The One Blue Rule.",
+      "Don't hardcode a hex value in a component. If a needed color does not exist as a token, the token layer is what changes.",
+      "Don't add a second typeface. Inter carries the full hierarchy through weight and scale.",
+      "Don't add a third tonal surface step beyond Bench Raised. Deeper nesting is a layout problem, not a color problem.",
+      "Don't spend the accent on decoration. If the element is not actionable or live, it is not blue.",
+      "Don't promote the blurred background fields above -z-10, sharpen them, or let them inform a component color."
+    ]
+  }
+}

@@ -3,35 +3,156 @@
 @tailwind utilities;
 
 @layer base {
+  /*
+    One warm neutral family and exactly one accent, in both themes. Every value
+    below is authored here and nowhere else — components read them through the
+    `brand-*` Tailwind utilities.
+  */
   :root {
-    --color-background: #FAFBFD;
-    --color-surface: #FFFFFF;
-    --color-surface-elevated: #F1F5F9;
-    --color-border: #E2E8F0;
-    --color-border-hover: #CBD5E1;
-    --color-text-primary: #0F172A;
-    --color-text-secondary: #475569;
-    --color-text-muted: #94A3B8;
-    --color-accent: #2563EB;
-    --color-accent-hover: #1D4ED8;
-    --color-accent-subtle: #DBEAFE;
+    --color-background: #f6f4f1;
+    --color-surface: #fcfbf9;
+    --color-surface-elevated: #ede9e3;
+    --color-border: #e2dcd4;
+    --color-border-hover: #cbc1b6;
+    --color-text-primary: #1b1815;
+    --color-text-secondary: #574f48;
+    /* Held at 4.5:1 against both the ground and the surface — labels set at
+       11px have no contrast headroom to give away. */
+    --color-text-muted: #766d66;
+    --color-accent: #96442a;
+    --color-accent-hover: #7a3520;
+    --color-accent-subtle: #efe2d9;
+    /* The accent as a filled ground, paired with the ink that sits on it. */
+    --color-accent-solid: #96442a;
+    --color-on-accent: #fdf7f3;
+    /* Shadows carry the ground's hue rather than neutral black. */
+    --shadow-rgb: 62 42 28;
+    --grain-opacity: 0.038;
+    --ambient-opacity: 0.5;
   }
 
   .dark {
-    --color-background: #0A0E17;
-    --color-surface: #111827;
-    --color-surface-elevated: #1A2235;
-    --color-border: #1E293B;
-    --color-border-hover: #334155;
-    --color-text-primary: #F1F5F9;
-    --color-text-secondary: #94A3B8;
-    --color-text-muted: #64748B;
-    --color-accent: #3B82F6;
-    --color-accent-hover: #2563EB;
-    --color-accent-subtle: #1E3A5F;
+    --color-background: #14120f;
+    --color-surface: #1c1916;
+    --color-surface-elevated: #262220;
+    --color-border: #302a26;
+    --color-border-hover: #463e38;
+    --color-text-primary: #f4f0eb;
+    --color-text-secondary: #ada49b;
+    --color-text-muted: #8a8179;
+    --color-accent: #e27a4b;
+    --color-accent-hover: #ee9068;
+    --color-accent-subtle: #3a2317;
+    /* Dark ink on the warm accent reads far cleaner than white at this value. */
+    --color-accent-solid: #e27a4b;
+    --color-on-accent: #1a100a;
+    --shadow-rgb: 5 3 2;
+    --grain-opacity: 0.05;
+    --ambient-opacity: 0.4;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    /* Anchored headings clear the fixed navigation bar. */
+    scroll-padding-top: 7rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /*
+    A single visible focus indicator for every interactive element, so keyboard
+    navigation never depends on a component remembering to style it.
+  */
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+
+  /* Inside an accent-filled panel the accent itself cannot be the focus ring. */
+  .on-accent-panel :focus-visible {
+    outline-color: var(--color-on-accent);
+  }
+
+  ::selection {
+    background-color: var(--color-accent-subtle);
+    color: var(--color-text-primary);
+  }
+
+  /* Headings never orphan a word; body copy avoids a one-word last line. */
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
   }
 }
 
-.borderBlack {
-  @apply border border-black/10;
+@layer components {
+  /* Reading measure: roughly 65 characters at the body size. */
+  .measure {
+    max-width: 62ch;
+  }
+
+  .measure-tight {
+    max-width: 48ch;
+  }
+
+  /*
+    Fixed grain over the whole viewport. It breaks the flatness of large empty
+    surfaces without reading as a texture in its own right.
+  */
+  .grain::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -10;
+    pointer-events: none;
+    opacity: var(--grain-opacity);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /*
+    A single off-center radial wash in the accent hue. Replaces the pair of
+    even blurred fields — the light source now has one direction.
+  */
+  .ambient {
+    position: fixed;
+    inset: 0;
+    z-index: -10;
+    pointer-events: none;
+    opacity: var(--ambient-opacity);
+    background:
+      radial-gradient(
+        60rem 40rem at 78% -10%,
+        var(--color-accent-subtle) 0%,
+        transparent 62%
+      ),
+      radial-gradient(
+        44rem 32rem at 8% 6%,
+        var(--color-surface-elevated) 0%,
+        transparent 58%
+      );
+  }
+}
+
+@layer utilities {
+  /* Data, dates, and counts stay on a fixed advance width. */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
 }
