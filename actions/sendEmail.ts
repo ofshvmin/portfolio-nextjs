@@ -16,12 +16,12 @@ export const sendEmail = async (formData: FormData) => {
 
   if (!validateString(senderEmail, 500)) {
     return {
-      error: "Invalid sender email",
+      error: "That email address couldn't be read. Check it and try again.",
     }
   }
   if (!validateString(message, 5000)) {
     return {
-      error: "Invalid message",
+      error: "That message couldn't be read. Check it and try again.",
     }
   }
 

@@ -4,83 +4,136 @@ import SectionHeading from "@/components/section-heading"
 import TechStack from "@/components/tech-stack"
 import { motion, useReducedMotion } from "framer-motion"
 
+const principles = [
+  {
+    title: "Ship early, iterate often",
+    text: "I deliver working software fast, then refine it against real feedback instead of assumptions. You see the thing running long before it is finished.",
+  },
+  {
+    title: "Say where it stands",
+    text: "You always know what is done, what is next, and what is blocked. No jargon, no surprises, no black boxes between you and the work.",
+  },
+  {
+    title: "Build it to last",
+    text: "Clean architecture, tested code, and documentation written so that handing the project to someone else — including a future you — is uneventful.",
+  },
+]
+
 export default function AboutPageContent() {
   const shouldReduceMotion = useReducedMotion()
 
+  const rise = (delay: number) => ({
+    initial: {
+      opacity: shouldReduceMotion ? 1 : 0,
+      y: shouldReduceMotion ? 0 : 20,
+    },
+    animate: { opacity: 1, y: 0 },
+    transition: {
+      duration: shouldReduceMotion ? 0 : 0.55,
+      delay: shouldReduceMotion ? 0 : delay,
+      ease: [0.22, 1, 0.36, 1] as const,
+    },
+  })
+
   return (
-    <main className="flex flex-col items-center px-4">
-      <section className="max-w-3xl w-full mb-20 sm:mb-28">
-        <motion.div
-          initial={{ opacity: shouldReduceMotion ? 1 : 0, y: shouldReduceMotion ? 0 : 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-        >
-          <SectionHeading>About DankoDev</SectionHeading>
+    <main className="mx-auto w-full max-w-[64rem] px-6">
+      <section className="mb-24 sm:mb-32">
+        <motion.div {...rise(0)}>
+          <SectionHeading as="h1" eyebrow="About">
+            One developer, accountable for the whole thing
+          </SectionHeading>
         </motion.div>
 
-        <motion.div
-          className="text-brand-text-secondary leading-relaxed space-y-4"
-          initial={{ opacity: shouldReduceMotion ? 1 : 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.5, delay: 0.15 }}
-        >
-          <p>
-            DankoDev is a software development studio based in the Finger Lakes
-            region of New York. We build custom web applications, mobile apps,
-            and business websites for companies that need reliable, well-crafted
-            software.
-          </p>
-          <p>
-            Our founder brings a background in financial services — including
-            roles at Goldman Sachs and BNY Mellon — where he developed deep
-            expertise in complex operations, data-driven decision-making, and
-            delivering technology solutions in high-stakes environments. That
-            experience translates directly into how we approach software: with
-            rigor, clear communication, and a focus on outcomes.
-          </p>
-          <p>
-            We work best with businesses that have a clear problem to solve and
-            want a technical partner who will own the solution end-to-end — from
-            architecture and design through deployment and ongoing support.
-          </p>
-        </motion.div>
+        {/*
+          Prose on the left at a real measure, the practice's facts pinned to a
+          narrower right column — the page's two readers get different entry
+          points into the same section.
+        */}
+        <div className="grid gap-12 sm:grid-cols-12 sm:gap-10">
+          <motion.div
+            className="space-y-5 leading-relaxed text-brand-text-secondary sm:col-span-7"
+            {...rise(0.1)}
+          >
+            <p>
+              DankoDev is a solo software practice in the Finger Lakes region of
+              New York, operated by Daniel Mathews. I build custom web
+              applications, mobile apps, and business websites for companies
+              that need software they can depend on.
+            </p>
+            <p>
+              Before this I worked in financial services, including roles at
+              Goldman Sachs and BNY Mellon. That work ran on complex operations,
+              data-driven decisions, and delivery under real consequence — and
+              it is where the rigor in how I build comes from.
+            </p>
+            <p>
+              I work best with businesses that have a clear problem and want one
+              person to own the solution end to end: architecture and design
+              through deployment and the support that follows.
+            </p>
+          </motion.div>
+
+          <motion.dl
+            className="h-fit space-y-4 border-t border-brand-border pt-6 sm:col-span-4 sm:col-start-9"
+            {...rise(0.18)}
+          >
+            {[
+              ["Practice", "DankoDev, LLC — solo"],
+              ["Based in", "Finger Lakes region, NY"],
+              ["Engagements", "End to end, no handoff"],
+              ["Prior work", "Goldman Sachs, BNY Mellon"],
+            ].map(([label, value]) => (
+              <div key={label}>
+                <dt className="font-mono text-[0.6875rem] uppercase tracking-label text-brand-text-muted">
+                  {label}
+                </dt>
+                <dd className="mt-1 text-sm text-brand-text-primary">{value}</dd>
+              </div>
+            ))}
+          </motion.dl>
+        </div>
       </section>
 
-      <section className="max-w-3xl w-full mb-20 sm:mb-28">
-        <SectionHeading>Our Approach</SectionHeading>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-          {[
-            {
-              title: "Ship Early, Iterate Often",
-              text: "We deliver working software fast, then refine based on real feedback — not assumptions.",
-            },
-            {
-              title: "Transparent Communication",
-              text: "You'll always know where your project stands. No jargon, no surprises, no black boxes.",
-            },
-            {
-              title: "Built to Last",
-              text: "Clean architecture, tested code, and documentation that makes handoffs painless.",
-            },
-          ].map((item, i) => (
-            <motion.div
+      <section className="mb-24 sm:mb-32">
+        <SectionHeading eyebrow="Approach">How I work</SectionHeading>
+
+        {/*
+          Three ruled rows rather than three equal cards. Equal columns imply the
+          items are alternatives to choose between; these are commitments to
+          read in order.
+        */}
+        <ol className="border-t border-brand-border">
+          {principles.map((item, index) => (
+            <motion.li
               key={item.title}
-              className="bg-brand-surface border border-brand-border rounded-lg p-6"
+              className="grid gap-x-8 gap-y-2 border-b border-brand-border py-7 sm:grid-cols-12"
               initial={{
                 opacity: shouldReduceMotion ? 1 : 0,
-                y: shouldReduceMotion ? 0 : 20,
+                y: shouldReduceMotion ? 0 : 16,
               }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: shouldReduceMotion ? 0 : i * 0.1 }}
-              viewport={{ once: true }}
+              transition={{
+                duration: shouldReduceMotion ? 0 : 0.5,
+                delay: shouldReduceMotion ? 0 : index * 0.08,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              viewport={{ once: true, margin: "-60px" }}
             >
-              <h3 className="font-semibold text-brand-text-primary mb-2">
+              <span
+                aria-hidden
+                className="tabular font-mono text-xs text-brand-text-muted sm:col-span-1"
+              >
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <h3 className="font-display text-xl font-semibold tracking-tight text-brand-text-primary sm:col-span-4">
                 {item.title}
               </h3>
-              <p className="text-sm text-brand-text-secondary">{item.text}</p>
-            </motion.div>
+              <p className="leading-relaxed text-brand-text-secondary sm:col-span-7">
+                {item.text}
+              </p>
+            </motion.li>
           ))}
-        </div>
+        </ol>
       </section>
 
       <TechStack />

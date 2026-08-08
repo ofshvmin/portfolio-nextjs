@@ -4,7 +4,7 @@ import AboutPageContent from "./about-page-content"
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Learn about DankoDev — our background, approach, and the technologies we use.",
+    "The background, working approach, and technical range behind DankoDev, LLC — a solo software practice run by Daniel Mathews.",
 }
 
 export default function AboutPage() {

@@ -2,8 +2,11 @@
 
 import { projectsData } from "@/lib/data"
 import Project from "@/components/project"
+import SectionHeading from "@/components/section-heading"
 import type { Project as ProjectType } from "@/lib/types"
 import { motion, useReducedMotion } from "framer-motion"
+import Link from "next/link"
+import { PiArrowRight } from "react-icons/pi"
 
 /**
  * One structural cut: work someone paid for, and work built independently.
@@ -18,25 +21,27 @@ export default function WorkPageContent() {
   const hasWork = projectsData.length > 0
 
   return (
-    <main className="flex flex-col items-center px-4">
-      <div className="mb-20 w-full max-w-[56rem] sm:mb-28">
-        <motion.header
-          className="mb-16 text-center"
+    <main className="mx-auto w-full max-w-[64rem] px-6">
+      <div className="mb-24 sm:mb-32">
+        <motion.div
           initial={{
             opacity: shouldReduceMotion ? 1 : 0,
             y: shouldReduceMotion ? 0 : 20,
           }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
+          transition={{
+            duration: shouldReduceMotion ? 0 : 0.55,
+            ease: [0.22, 1, 0.36, 1],
+          }}
         >
-          <h1 className="text-4xl font-bold leading-tight tracking-tight text-brand-text-primary sm:text-6xl">
-            Work
-          </h1>
-          <p className="mx-auto mt-6 max-w-[52ch] text-lg text-brand-text-secondary">
-            Client engagements, studio products, and earlier collaborative
-            work. Each card names how it was engaged and my role on it.
-          </p>
-        </motion.header>
+          <SectionHeading
+            as="h1"
+            eyebrow="Work"
+            lede="Client engagements, studio products, and earlier collaborative work. Each card names how it was engaged and my role on it."
+          >
+            Everything shipped so far
+          </SectionHeading>
+        </motion.div>
 
         {hasWork ? (
           <div className="flex flex-col gap-20 sm:gap-28">
@@ -44,10 +49,29 @@ export default function WorkPageContent() {
             <ProjectGroup label="Independent work" projects={independentWork} />
           </div>
         ) : (
-          <p className="rounded-lg border border-brand-border bg-brand-surface p-8 text-center text-brand-text-secondary">
-            Project write-ups are on their way. In the meantime, the fastest
-            way to see whether I can help is to tell me what you need built.
-          </p>
+          /*
+            The empty state is a route back into the conversation, not an
+            apology for a missing list.
+          */
+          <div className="max-w-[52rem] rounded-panel bg-brand-surface p-10 shadow-panel">
+            <h2 className="font-display text-xl font-semibold tracking-tight text-brand-text-primary">
+              Write-ups are still in progress
+            </h2>
+            <p className="measure mt-3 leading-relaxed text-brand-text-secondary">
+              The fastest way to find out whether I can help is to tell me what
+              you need built. I&apos;ll answer with what it would take.
+            </p>
+            <Link
+              href="/contact"
+              className="group mt-6 inline-flex items-center gap-2 rounded-inner font-medium text-brand-accent transition-colors duration-200 hover:text-brand-accent-hover"
+            >
+              Start a project
+              <PiArrowRight
+                aria-hidden
+                className="text-base transition-transform duration-200 ease-spring group-hover:translate-x-1"
+              />
+            </Link>
+          </div>
         )}
       </div>
     </main>
@@ -68,9 +92,12 @@ function ProjectGroup({
   if (projects.length === 0) return null
 
   return (
-    <section>
-      <h2 className="mb-8 border-b border-brand-border pb-3 text-sm font-medium uppercase tracking-[0.12em] text-brand-text-secondary">
+    <section className="max-w-[52rem]">
+      <h2 className="mb-8 flex items-baseline justify-between gap-4 border-b border-brand-border pb-3 font-mono text-[0.6875rem] uppercase tracking-label text-brand-text-muted">
         {label}
+        <span className="tabular">
+          {String(projects.length).padStart(2, "0")}
+        </span>
       </h2>
       <div className="flex flex-col gap-12">
         {projects.map((project) => (

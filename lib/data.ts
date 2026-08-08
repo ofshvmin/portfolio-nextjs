@@ -16,7 +16,7 @@ export const servicesData: Service[] = [
   {
     title: "Custom Web Applications",
     description:
-      "Full-stack web applications tailored to your business processes. From internal tools to customer-facing platforms, we build scalable solutions with modern frameworks and cloud infrastructure.",
+      "Full-stack web applications shaped around how your business actually operates. Internal tools, admin dashboards, and customer-facing platforms, built on modern frameworks and cloud infrastructure that will hold up as you grow.",
     icon: "code",
     features: [
       "React & Next.js frontends",
@@ -28,7 +28,7 @@ export const servicesData: Service[] = [
   {
     title: "Mobile Applications",
     description:
-      "Cross-platform mobile apps that deliver native performance. We use React Native to build for iOS and Android from a single codebase, reducing cost and time to market.",
+      "Cross-platform mobile apps with native performance. I build for iOS and Android from a single React Native codebase, which cuts both the cost and the time it takes to get into the stores.",
     icon: "smartphone",
     features: [
       "React Native development",
@@ -52,7 +52,7 @@ export const servicesData: Service[] = [
   {
     title: "Technical Consulting",
     description:
-      "Strategic guidance for teams navigating technical decisions. We help you choose the right stack, architect for scale, and establish engineering best practices.",
+      "Guidance for teams facing a technical decision they will have to live with. I help you choose a stack, architect for the scale you actually expect, and set engineering practices your team can keep.",
     icon: "lightbulb",
     features: [
       "Architecture review",
@@ -150,28 +150,42 @@ export const projectsData: Project[] = [
   },
 ]
 
+/**
+ * The same published stack, grouped by the job each tool does. Grouping is what
+ * makes the list readable to a technical evaluator scanning for depth rather
+ * than counting logos.
+ */
 export const technologiesData = [
-  "HTML",
-  "CSS",
-  "JavaScript",
-  "TypeScript",
-  "React",
-  "React Native",
-  "Next.js",
-  "Astro",
-  "Node.js",
-  "Python",
-  "FastAPI",
-  "Git",
-  "Tailwind",
-  "Prisma",
-  "MongoDB",
-  "PostgreSQL",
-  "GraphQL",
-  "Docker",
-  "AWS",
-  "Vercel",
-  "Framer Motion",
+  {
+    label: "Languages",
+    items: ["TypeScript", "JavaScript", "Python", "HTML", "CSS"],
+  },
+  {
+    label: "Interface",
+    items: [
+      "React",
+      "React Native",
+      "Next.js",
+      "Astro",
+      "Tailwind",
+      "Framer Motion",
+    ],
+  },
+  {
+    label: "Server & data",
+    items: [
+      "Node.js",
+      "FastAPI",
+      "Prisma",
+      "GraphQL",
+      "PostgreSQL",
+      "MongoDB",
+    ],
+  },
+  {
+    label: "Delivery",
+    items: ["AWS", "Vercel", "Docker", "Git"],
+  },
 ] as const
 
 export const companyInfo = {

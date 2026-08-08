@@ -3,8 +3,7 @@
 import React, { useId, useState } from "react"
 import Image from "next/image"
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion"
-import { FaGithub } from "react-icons/fa"
-import { BsBoxArrowUpRight, BsChevronDown } from "react-icons/bs"
+import { PiArrowSquareOut, PiCaretDown, PiGithubLogo } from "react-icons/pi"
 import type { Project as ProjectType, ProjectCategory } from "@/lib/types"
 
 const categoryLabels: Record<ProjectCategory, string> = {
@@ -70,8 +69,8 @@ export default function Project({
       */
       className={
         isPortrait
-          ? "h-full w-auto rounded-lg shadow-2xl transition-transform duration-300 ease-out group-hover:scale-[1.02]"
-          : "absolute inset-0 h-full w-full object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.02]"
+          ? "h-full w-auto rounded-inner shadow-artifact transition-transform duration-500 ease-spring group-hover:scale-[1.02]"
+          : "absolute inset-0 h-full w-full object-cover object-top transition-transform duration-500 ease-spring group-hover:scale-[1.02]"
       }
     />
   ) : null
@@ -79,13 +78,16 @@ export default function Project({
   return (
     <article
       aria-labelledby={titleId}
-      /* Sibling rhythm belongs to the group container, not to the card. */
-      className="group rounded-lg border border-brand-border bg-brand-surface shadow-md transition-colors hover:border-brand-border-hover"
+      /*
+        No border. The surface step plus a hue-tinted shadow separates the card
+        from the ground — a rule around it as well reads as a default card.
+        Sibling rhythm belongs to the group container, not to the card.
+      */
+      className="group overflow-hidden rounded-panel bg-brand-surface shadow-panel transition-shadow duration-300 hover:shadow-panel-lift"
     >
       {imageUrl && (
         <ArtifactBand
           href={artifactHref}
-          title={title}
           isPortrait={isPortrait}
           inProgress={inProgress}
         >
@@ -96,17 +98,17 @@ export default function Project({
       <div className="p-6 sm:p-8">
         <h3
           id={titleId}
-          className="text-2xl font-semibold text-brand-text-primary"
+          className="font-display text-2xl font-semibold tracking-tight text-brand-text-primary"
         >
           {title}
         </h3>
 
-        <p className="mt-1.5 text-sm text-brand-text-secondary">
+        <p className="mt-2 font-mono text-[0.6875rem] uppercase tracking-label text-brand-text-muted">
           {meta.join(" · ")}
           {inProgress && (
             <>
               {" · "}
-              <span className="text-brand-text-primary">In progress</span>
+              <span className="text-brand-accent">In progress</span>
             </>
           )}
         </p>
@@ -117,7 +119,7 @@ export default function Project({
             the full description rather than stacking both — otherwise the card
             says nearly the same thing twice.
           */}
-          <p className="mt-4 max-w-[62ch] leading-relaxed text-brand-text-secondary">
+          <p className="measure mt-5 leading-relaxed text-brand-text-secondary">
             {expanded && !narrative ? description : summary ?? description}
           </p>
 
@@ -136,7 +138,7 @@ export default function Project({
                 }}
                 className="overflow-hidden"
               >
-                <div className="max-w-[62ch] space-y-4 pt-5 leading-relaxed text-brand-text-secondary">
+                <div className="measure space-y-4 pt-5 leading-relaxed text-brand-text-secondary">
                   <DetailBlock label="Problem" body={narrative.problem} />
                   <DetailBlock label="Approach" body={narrative.approach} />
                   <DetailBlock label="Outcome" body={narrative.outcome} />
@@ -146,36 +148,39 @@ export default function Project({
           </AnimatePresence>
         </div>
 
-        <ul className="mt-6 flex flex-wrap gap-2">
+        {/*
+          Squared labels, not pills. Tags classify; the pill silhouette is
+          reserved for things that can be acted on.
+        */}
+        <ul className="mt-6 flex flex-wrap gap-1.5">
           {tags.map((tag) => (
             <li
               key={tag}
-              className="rounded-full bg-brand-surface-elevated px-2.5 py-1 text-[0.6875rem] uppercase tracking-wider text-brand-text-secondary"
+              className="rounded-[3px] bg-brand-surface-elevated px-2 py-1 font-mono text-[0.6875rem] uppercase tracking-label text-brand-text-secondary"
             >
               {tag}
             </li>
           ))}
         </ul>
 
-        <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-1 border-t border-brand-border pt-2">
+        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-1 border-t border-brand-border pt-2">
           {liveUrl && (
             <ActionLink href={liveUrl} label={`Visit ${title}`}>
-              <BsBoxArrowUpRight aria-hidden className="text-base" />
+              <PiArrowSquareOut aria-hidden className="text-base" />
               Visit site
             </ActionLink>
           )}
           {githubUrl && (
             <ActionLink href={githubUrl} label={`${title} source code`}>
-              <FaGithub aria-hidden className="text-base" />
+              <PiGithubLogo aria-hidden className="text-base" />
               View code
             </ActionLink>
           )}
 
           {/*
             A zero-height full-basis spacer forces the toggle onto its own row
-            on mobile without making the button itself full-width — the card's
-            bottom-right corner sits under the fixed theme switch, and a
-            full-width hit area would put dead pixels under it.
+            on mobile without making the button itself full-width — a full-bleed
+            hit area on a row of short links reads as a form control.
           */}
           <span aria-hidden className="basis-full sm:hidden" />
 
@@ -184,12 +189,12 @@ export default function Project({
             onClick={() => setExpanded((open) => !open)}
             aria-expanded={expanded}
             aria-controls={detailsId}
-            className="inline-flex min-h-[2.75rem] items-center gap-2 rounded text-sm font-medium text-brand-text-secondary outline-none transition-colors hover:text-brand-text-primary focus-visible:text-brand-text-primary focus-visible:ring-2 focus-visible:ring-brand-accent focus-visible:ring-offset-4 focus-visible:ring-offset-brand-surface sm:ml-auto"
+            className="inline-flex min-h-[2.75rem] items-center gap-2 rounded-inner text-sm font-medium text-brand-text-secondary transition-colors duration-200 hover:text-brand-text-primary active:translate-y-px sm:ml-auto"
           >
             {expanded ? "Less" : "Details"}
-            <BsChevronDown
+            <PiCaretDown
               aria-hidden
-              className={`text-xs transition-transform duration-200 ${
+              className={`text-xs transition-transform duration-300 ease-spring ${
                 expanded ? "rotate-180" : ""
               }`}
             />
@@ -206,20 +211,18 @@ export default function Project({
  */
 function ArtifactBand({
   href,
-  title,
   isPortrait,
   inProgress,
   children,
 }: {
   href?: string
-  title: string
   isPortrait: boolean
   inProgress: boolean
   children: React.ReactNode
 }) {
   // `block` is load-bearing: the band is an <a> in the linked case, and an
   // inline element ignores aspect-ratio, collapsing the band to zero height.
-  const shell = `relative w-full overflow-hidden rounded-t-lg bg-brand-surface-elevated ${
+  const shell = `relative w-full overflow-hidden bg-brand-surface-elevated ${
     isPortrait
       ? "flex aspect-[4/3] items-center justify-center py-6"
       : "block aspect-[16/10]"
@@ -230,7 +233,7 @@ function ArtifactBand({
       <div className={shell}>
         {children}
         {inProgress && (
-          <span className="absolute bottom-3 right-3 rounded-full bg-brand-surface/90 px-3 py-1 text-xs font-medium text-brand-text-primary backdrop-blur-sm">
+          <span className="absolute bottom-3 right-3 rounded-[3px] bg-brand-surface/90 px-2.5 py-1 font-mono text-[0.6875rem] uppercase tracking-label text-brand-text-primary backdrop-blur-sm">
             Not yet released
           </span>
         )}
@@ -276,7 +279,7 @@ function ActionLink({
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`${label} (opens in a new tab)`}
-      className="inline-flex min-h-[2.75rem] items-center gap-2 rounded text-sm font-medium text-brand-accent outline-none transition-colors hover:text-brand-accent-hover focus-visible:text-brand-accent-hover focus-visible:ring-2 focus-visible:ring-brand-accent focus-visible:ring-offset-4 focus-visible:ring-offset-brand-surface"
+      className="inline-flex min-h-[2.75rem] items-center gap-2 rounded-inner text-sm font-medium text-brand-accent transition-colors duration-200 hover:text-brand-accent-hover active:translate-y-px"
     >
       {children}
     </a>

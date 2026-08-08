@@ -28,7 +28,12 @@ export default function ContactFormEmail({
       <Tailwind>
         <Body className="bg-gray-100 text-black">
           <Container>
-            <Section className="bg-white borderBlack my-10 px-10 py-4 rounded-md">
+            {/*
+              The email renders through @react-email/tailwind, which compiles
+              its own utilities — app/globals.css is not available here, so the
+              border has to be spelled out rather than reusing a site class.
+            */}
+            <Section className="bg-white border border-black/10 my-10 px-10 py-4 rounded-md">
               <Heading className="leading-tight">
                 New inquiry via DankoDev website
               </Heading>

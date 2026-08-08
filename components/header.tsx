@@ -1,6 +1,6 @@
 "use client"
 
-import { motion } from "framer-motion"
+import { motion, useReducedMotion } from "framer-motion"
 import { navLinks } from "@/lib/data"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
@@ -9,60 +9,76 @@ import Logo from "./logo"
 
 export default function Header() {
   const pathname = usePathname()
+  const shouldReduceMotion = useReducedMotion()
 
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/"
     return pathname.startsWith(href)
   }
 
+  const entrance = shouldReduceMotion
+    ? { initial: { opacity: 0 }, animate: { opacity: 1 } }
+    : { initial: { y: -80, opacity: 0 }, animate: { y: 0, opacity: 1 } }
+
   return (
-    <header className="z-[999] relative">
+    <header className="relative z-chrome">
       <motion.div
-        className="fixed top-0 left-1/2 h-[4.5rem] w-full rounded-none border border-brand-border bg-brand-surface/80 shadow-lg shadow-black/[0.03] backdrop-blur-[0.5rem] sm:top-6 sm:h-[3.25rem] sm:w-[42rem] sm:rounded-full"
-        initial={{ y: -100, x: "-50%", opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
+        className="fixed left-1/2 top-0 h-[4.5rem] w-full -translate-x-1/2 border-b border-brand-border bg-brand-surface/80 shadow-chrome backdrop-blur-md sm:top-6 sm:h-[3.5rem] sm:w-[44rem] sm:rounded-full sm:border"
+        initial={{ ...entrance.initial, x: "-50%" }}
+        animate={{ ...entrance.animate, x: "-50%" }}
+        transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
       />
-      <nav className="flex fixed top-0 left-1/2 h-[4.5rem] -translate-x-1/2 px-4 items-center sm:top-6 sm:h-[3.25rem] w-full sm:w-[42rem] justify-between">
-        <motion.div
-          initial={{ y: -100, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-        >
+
+      <nav
+        aria-label="Primary"
+        className="fixed left-1/2 top-0 flex h-[4.5rem] w-full -translate-x-1/2 items-center justify-between px-4 sm:top-6 sm:h-[3.5rem] sm:w-[44rem] sm:px-5"
+      >
+        <motion.div {...entrance} transition={{ duration: 0.4, delay: 0.05 }}>
           <Logo />
         </motion.div>
-        <ul className="flex items-center gap-1 text-[0.9rem] font-medium text-brand-text-muted sm:gap-3">
-          {navLinks.map((link) => (
-            <motion.li
-              className="relative flex items-center justify-center"
-              key={link.href}
-              initial={{ y: -100, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-            >
-              <Link
-                className={clsx(
-                  "flex items-center justify-center px-3 py-2 hover:text-brand-text-primary transition",
-                  {
-                    "text-brand-text-primary": isActive(link.href),
-                  }
-                )}
-                href={link.href}
-              >
-                {link.name}
 
-                {isActive(link.href) && (
-                  <motion.span
-                    className="bg-brand-accent-subtle rounded-full absolute inset-0 -z-10"
-                    layoutId="activeSection"
-                    transition={{
-                      type: "spring",
-                      stiffness: 380,
-                      damping: 30,
-                    }}
-                  />
-                )}
-              </Link>
-            </motion.li>
-          ))}
-        </ul>
+        <motion.ul
+          className="flex items-center gap-0.5 text-[0.8125rem] font-medium text-brand-text-muted sm:gap-1 sm:text-[0.875rem]"
+          {...entrance}
+          transition={{ duration: 0.4, delay: 0.1 }}
+        >
+          {navLinks.map((link) => {
+            const active = isActive(link.href)
+
+            return (
+              <li key={link.href} className="relative">
+                <Link
+                  href={link.href}
+                  aria-current={active ? "page" : undefined}
+                  className={clsx(
+                    "relative flex items-center justify-center rounded-inner px-2 py-2 transition-colors duration-200 hover:text-brand-text-primary sm:px-3",
+                    active && "text-brand-text-primary"
+                  )}
+                >
+                  {link.name}
+
+                  {/*
+                    A drawn rule rather than a filled pill: it marks the route
+                    without spending a whole tinted surface on it, and the
+                    shared layoutId lets it travel between routes.
+                  */}
+                  {active && (
+                    <motion.span
+                      aria-hidden
+                      layoutId="activeRoute"
+                      className="absolute -bottom-0.5 left-2 right-2 h-[2px] rounded-full bg-brand-accent sm:left-3 sm:right-3"
+                      transition={
+                        shouldReduceMotion
+                          ? { duration: 0 }
+                          : { type: "spring", stiffness: 420, damping: 34 }
+                      }
+                    />
+                  )}
+                </Link>
+              </li>
+            )
+          })}
+        </motion.ul>
       </nav>
     </header>
   )
