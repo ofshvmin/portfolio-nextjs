@@ -9,9 +9,9 @@ export default function FeaturedWork() {
   const featured = projectsData.filter((p) => p.featured)
 
   return (
-    <section className="max-w-[42rem] w-full mb-20 sm:mb-28">
+    <section className="max-w-[56rem] w-full mb-20 sm:mb-28">
       <SectionHeading>Featured Work</SectionHeading>
-      <div>
+      <div className="flex flex-col gap-12">
         {featured.map((project) => (
           <Project key={project.title} {...project} />
         ))}
